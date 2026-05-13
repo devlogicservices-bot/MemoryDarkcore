@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brajhan's Void | Blog</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --accent-color: #ff0055; /* Un toque de magenta/rojo emo */
+            --text-primary: #d1d1d1;
+            --box-bg: #1a1a1a;
+            --border-style: 2px solid #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Special Elite', serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#222 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* --- Pantalla de Bloqueo --- */
+        #lock-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.8s cubic-bezier(0.87, 0, 0.13, 1);
+        }
+
+        .login-box {
+            text-align: center;
+            padding: 20px;
+            border: var(--border-style);
+            background: var(--box-bg);
+            box-shadow: 10px 10px 0px var(--accent-color);
+        }
+
+        input[type="password"] {
+            background: #000;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px;
+            margin-top: 10px;
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            outline: none;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin-top: 10px;
+            cursor: pointer;
+            font-family: 'VT323', monospace;
+            text-transform: uppercase;
+        }
+
+        /* --- Estructura del Blog --- */
+        #main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 1s ease-in;
+        }
+
+        header {
+            border-bottom: var(--border-style);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'VT323', monospace;
+            font-size: 3rem;
+            color: var(--accent-color);
+            text-shadow: 3px 3px #000;
+        }
+
+        .status-bar {
+            background: #111;
+            border: 1px solid #444;
+            padding: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            animation: pulse 2s infinite;
+        }
+
+        /* --- Posts --- */
+        .post {
+            background: var(--box-bg);
+            border: var(--border-style);
+            padding: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .post::before {
+            content: "";
+            position: absolute;
+            top: -5px; left: -5px;
+            width: 100%; height: 100%;
+            border: 1px solid var(--accent-color);
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        .post-date {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+        }
+
+        .post-content {
+            line-height: 1.6;
+        }
+
+        /* --- Botón PDF --- */
+        .download-zone {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px dashed var(--accent-color);
+        }
+
+        .pdf-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #333;
+            color: #fff;
+            padding: 15px 25px;
+            border: 1px solid #fff;
+            transition: 0.3s;
+        }
+
+        .pdf-btn:hover {
+            background: var(--accent-color);
+            transform: scale(1.05);
+        }
+
+        /* --- Animaciones --- */
+        @keyframes pulse {
+            0% { border-color: #333; }
+            50% { border-color: var(--accent-color); }
+            100% { border-color: #333; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* --- Adaptabilidad (Responsive) --- */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .login-box { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bloqueo por Contraseña -->
+    <div id="lock-screen">
+        <div class="login-box">
+            <p style="font-family: 'VT323'; color: #888;">ACCESO RESTRINGIDO</p>
+            <input type="password" id="passInput" placeholder="Password...">
+            <br>
+            <button onclick="checkPass()">Entrar al vacío</button>
+            <p id="error-msg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;">Contraseña incorrecta.</p>
+        </div>
+    </div>
+
+    <!-- Contenido Principal -->
+    <div id="main-content">
+        <header>
+            <h1>BRAJHAN LOPEZ PEREZ</h1>
+            <p style="color: #666; font-style: italic;">"Fragmentos de lo que queda de mí"</p>
+        </header>
+
+        <div class="status-bar">
+            <span>ESTADO: <span style="color: var(--accent-color);">Roto / Agotado</span></span>
+            <span>MAY 2026</span>
+        </div>
+
+        <section id="feed">
+            <div class="post">
+                <div class="post-date"> // 17:3</div>
+                <div class="post-content">
+                    en cierto momento no dejo de amar pero me confundes me amaras? por que siempre huyes vivo encerrado en mi cabeza y no que daras a ayurme prefires irte antes de mirarme al menos una vez intenta quedarte..
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-date">12.05.2026 // 2:15</div>
+                <div class="post-content">
+                por que me das desinteres cuando te doy todo por que no vez eso en mi por que no puedes ser tu por que no me eleguiste de vuelta por que me miras con desprecio por que no puedo respoderme mis propias preguntas al menos pelearias por mi
+                </div>
+            </div>
+
+ <div class="post">
+                <div class="post-date">12.04.2026 // :15</div>
+                <div class="post-content">
+              por que no te importa? me estoy asesinando
+                </div>
+
+
+                <div class="post">
+                <div class="post-date">12.03.2026 // 23:15</div>
+                <div class="post-content">
+             si dejo de pelear empezarias a pelear tu por ambos?
+                </div>
+            </div>
+ 
+              <div class="post">
+                <div class="post-date">12.05.2025 //</div>
+                <div class="post-content">
+                jamas voy a poder ser lindo
+            </div>
+                 
+
+
+<div class="post">
+                <div class="post-date">12.05.2026 // 23:15</div>
+                <div class="post-content">
+               en verdad fue real? si me lograras entender podria ser quien deseo
+            </div>
+
+
+            </div>
+
+
+        </section>
+
+        <div class="download-zone">
+            <p style="margin-bottom: 15px;">Archivo Confidencial:</p>
+            <!-- Reemplaza '#' con el enlace real a tu archivo PDF -->
+            <a href="#" class="pdf-btn">DESCARGAR REGISTRO DE SUCESOS (PDF)</a>
+        </div>
+
+        <footer style="text-align: center; margin: 50px 0; font-size: 0.7rem; color: #444;">
+            84-BIT EMOTIONS // BY BRAJHAN
+        </footer>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            const lock = document.getElementById('lock-screen');
+            const main = document.getElementById('main-content');
+            const error = document.getElementById('error-msg');
+
+            if (pass === "BrisaLove") {
+                lock.style.transform = "translateY(-100%)";
+                main.style.opacity = "1";
+                setTimeout(() => {
+                    lock.style.display = "none";
+                }, 800);
+            } else {
+                error.style.display = "block";
+                document.getElementById('passInput').value = "";
+            }
+        }
+
+        // Permitir entrar con la tecla Enter
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPass();
+            }
+        });
+    </script>
+</body>
+</html>
